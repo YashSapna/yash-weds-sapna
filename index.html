@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" class="locked">
+<head>
+<meta charset="utf-8">
+<title>Yash weds Sapna</title>
+<meta name="claude:search" content="Animated wedding invitation website for Yash and Sapna, 9 and 10 February 2027 at The Gir State Resort, Gujarat. Radha Krishna theme: a flute opens a peacock feather onto a moonlit river, then families, countdown, two-day programme, venue and floating lamps.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Join us on 9 and 10 February 2027 at The Gir State Resort, Ankolvadi, Gir Somnath.">
+<meta name="theme-color" content="#071634">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yash weds Sapna">
+<meta property="og:description" content="9 and 10 February 2027, The Gir State Resort, Gir Somnath. Touch the flute to open your invitation.">
+<meta property="og:url" content="https://yashsapna.github.io/yash-weds-sapna/">
+<meta property="og:image" content="https://yashsapna.github.io/yash-weds-sapna/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<noscript><style>#gate{display:none}html.locked{overflow:auto!important}#hero *{opacity:1!important}</style></noscript>
+</head>
+<body>
+
+<div id="gate" role="dialog" aria-label="Wedding invitation">
+  <canvas aria-hidden="true"></canvas>
+  <p class="gate-top" lang="sa">॥ श्री गणेशाय नमः ॥</p>
+  <button id="flute" type="button">
+    <svg viewBox="0 0 320 60" aria-hidden="true"><defs><linearGradient id="bam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".45" stop-color="#dfa23c"/><stop offset="1" stop-color="#8a4b14"/></linearGradient></defs>
+      <rect x="8" y="18" width="304" height="17" rx="8.500" fill="url(#bam)"/>
+      <g fill="#c22c5b"><rect x="34" y="17" width="12" height="19" rx="2"/><rect x="100" y="17" width="7" height="19" rx="2"/><rect x="278" y="17" width="12" height="19" rx="2"/></g>
+      <g fill="#ffe9a6"><rect x="46" y="17" width="2.500" height="19"/><rect x="31.500" y="17" width="2.500" height="19"/><rect x="290" y="17" width="2.500" height="19"/><rect x="275.500" y="17" width="2.500" height="19"/></g>
+      <g fill="#4a240b"><ellipse cx="74" cy="25" rx="5" ry="3.600"/><circle cx="136" cy="25" r="3.200"/><circle cx="158" cy="25" r="3.200"/><circle cx="180" cy="25" r="3.200"/><circle cx="206" cy="25" r="3.200"/><circle cx="228" cy="25" r="3.200"/><circle cx="250" cy="25" r="3.200"/></g>
+      <path d="M284 36c-2 6 3 9 0 13" stroke="#c22c5b" stroke-width="2.500" fill="none"/><path d="M280 48h8l2 11h-12z" fill="#ffd768"/></svg>
+    <span>Touch the flute to open</span>
+  </button>
+</div>
+
+<canvas id="shower" aria-hidden="true"></canvas>
+<audio id="song" src="bansuri.mp3" loop preload="auto"></audio>
+<button id="sound" type="button" aria-pressed="true" aria-label="Flute music" hidden><i></i><i></i><i></i><i></i></button>
+
+<main>
+<section id="hero">
+  <canvas aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <h1 aria-label="Yash weds Sapna"><span class="nm" aria-hidden="true">Yash</span><span class="wd" aria-hidden="true">weds</span><span class="nm" aria-hidden="true">Sapna</span></h1>
+    <p class="hero-date">9 and 10 February 2027</p>
+    <p class="hero-place">The Gir State Resort, Gir Somnath</p>
+  </div>
+</section>
+
+<section id="invoke">
+  <div class="mandala" aria-hidden="true"></div>
+  <p class="shloka" lang="sa">मङ्गलं भगवान् विष्णुः<br>मङ्गलं गरुडध्वजः।<br>मङ्गलं पुण्डरीकाक्षः<br>मङ्गलाय तनो हरिः॥</p>
+  <p class="words">With the blessings of Shri Radha Krishna and our elders, the Lalwani and Motwani families invite you to the wedding of Yash and Sapna.</p>
+</section>
+
+<section id="couple">
+  <div class="stick">
+    <canvas class="gl" aria-hidden="true"></canvas><canvas class="dust" aria-hidden="true"></canvas>
+    <article class="who yash"><h2>Yash</h2>
+      <p><span>son of</span><b>Smt. Kalaben Hareshbhai Lalwani</b><span>and</span><b>Shree Hareshbhai Popatlal Lalwani</b></p></article>
+    <article class="who sapna"><h2>Sapna</h2>
+      <p><span>daughter of</span><b>Smt. Rekhaben Kanaiyalal Motwani</b><span>and</span><b>Shree Kanaiyalal Dolatram Motwani</b></p></article>
+    <div class="when"><p class="save">The wedding ceremony is on</p>
+      <p class="bigdate"><b>10</b><em>February 2027</em></p>
+      <div class="count" role="timer" aria-label="Countdown to the wedding ceremony"><div><b data-c="d">0</b>days</div><div><b data-c="h">0</b>hours</div><div><b data-c="m">0</b>minutes</div><div><b data-c="s">0</b>seconds</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="days">
+  <div class="sky" aria-hidden="true"><i class="orb"></i><canvas></canvas></div>
+  <div class="flow"><svg class="river" aria-hidden="true"><path class="r0"/><path class="r1"/><path class="r2"/><path class="r3"/></svg><div class="boat" aria-hidden="true"></div><div class="list"></div></div>
+</section>
+
+<section id="venue">
+  <canvas aria-hidden="true"></canvas>
+  <div class="v-text">
+    <h2>The Gir State Resort</h2>
+    <address>Ground Floor, Survey No. 225 P1, Ankolvadi, Talala, Gir Somnath, Gujarat 362140, India</address>
+    <p class="acts"><a class="btn" href="https://maps.app.goo.gl/z6qHcrp9GhygC8ji8?g_st=ic" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn line" href="yash-weds-sapna.ics" download>Add to calendar</a></p>
+  </div>
+</section>
+
+<section id="close">
+  <canvas aria-hidden="true"></canvas>
+  <div class="c-text">
+    <h2>Float a diya for Yash and Sapna</h2>
+    <p id="dmsg" aria-live="polite">Touch the river, or use the button, and send your blessing down the Yamuna.</p>
+    <button class="btn" id="diya" type="button">Float a diya</button>
+  </div>
+  <div class="bye"><p class="radhe" lang="hi">राधे राधे</p><p>Your presence will make our celebration complete.</p><p class="fam">The Lalwani and Motwani families</p>
+  <p><a class="share" href="https://wa.me/?text=Yash%20weds%20Sapna%2C%209%20and%2010%20February%202027.%20Open%20your%20invitation%3A%20https%3A%2F%2Fyashsapna.github.io%2Fyash-weds-sapna%2F" target="_blank" rel="noopener">Share on WhatsApp</a></p></div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

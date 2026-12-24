@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="920" viewBox="0 0 400 460">
+<defs>
+<linearGradient id="kSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86b4e6"/><stop offset="1" stop-color="#3f6fb8"/></linearGradient>
+<linearGradient id="rSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbdcb4"/><stop offset="1" stop-color="#e0a26c"/></linearGradient>
+<linearGradient id="pit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd768"/><stop offset="1" stop-color="#e2921f"/></linearGradient>
+<linearGradient id="gha" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#e2447c"/><stop offset="1" stop-color="#8e1650"/></linearGradient>
+<linearGradient id="veil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a8a"/><stop offset="1" stop-color="#d8344f"/></linearGradient>
+<linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#d99a2b"/></linearGradient>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+<!-- veil behind radha -->
+<path id="veilback" fill="url(#veil)" d="M236 92 C262 74 300 88 306 126 C312 168 316 204 344 236 C358 254 372 262 384 262 C370 280 340 284 322 272 C300 300 282 310 262 306 C250 240 232 150 236 92Z"/>
+<path fill="none" stroke="#ffd98a" stroke-width="3" d="M300 112 C310 160 316 206 344 236 C358 254 372 262 384 262"/>
+<!-- plank -->
+<rect x="38" y="318" width="324" height="14" rx="7" fill="#7a3d1a"/><rect x="38" y="318" width="324" height="5" rx="2.5" fill="url(#au)"/>
+<!-- krishna sash flowing -->
+<path fill="url(#pit)" d="M204 196 C226 210 224 250 214 300 L196 300 C206 260 204 224 190 206Z"/>
+<!-- krishna far leg folded -->
+<path fill="#d98a1e" d="M206 282 C170 270 128 276 104 296 C96 304 98 316 112 318 L210 318Z"/>
+<path fill="url(#kSkin)" d="M112 304 C98 302 84 306 78 312 C76 317 82 319 92 318 L116 318Z"/>
+<!-- krishna torso -->
+<path fill="url(#kSkin)" d="M178 150 C160 156 152 168 154 186 C156 208 164 224 164 246 C162 262 160 272 162 288 L212 288 C216 262 218 236 218 206 C220 176 214 158 200 150 L198 136 L178 138Z"/>
+<!-- krishna near leg hanging -->
+<path fill="url(#pit)" d="M160 276 C140 280 120 292 118 312 C116 336 126 362 128 392 C136 400 154 400 162 392 C164 364 160 344 164 330 C186 326 206 326 214 316 L214 278 C196 270 176 270 160 276Z"/>
+<path fill="none" stroke="#b9690f" stroke-width="1.6" d="M130 312 C134 340 142 364 142 394 M146 306 C150 336 154 364 152 394 M170 290 C152 296 138 304 132 316 M206 292 C184 298 164 306 152 322"/>
+<path fill="none" stroke="#c22c5b" stroke-width="4" d="M127 387 C138 394 152 394 163 387"/>
+<path fill="url(#kSkin)" d="M132 398 C128 406 114 410 104 416 C102 422 110 424 122 422 C138 421 154 416 158 398Z"/>
+<path fill="none" stroke="url(#au)" stroke-width="4" d="M130 402 C138 407 150 407 159 402"/>
+<!-- waist band -->
+<path fill="#c22c5b" d="M161 268 C178 262 200 262 216 268 L215 284 C198 278 178 278 160 284Z"/><path fill="none" stroke="url(#au)" stroke-width="3" d="M161 268 C178 262 200 262 216 268 M160 284 C178 278 198 278 215 284"/>
+<path fill="#c22c5b" d="M172 280 C168 300 170 318 164 340 L180 338 C184 318 182 300 186 280Z"/><path stroke="url(#au)" stroke-width="3" fill="none" d="M164 340 L180 338"/>
+<!-- garland -->
+<path fill="none" stroke="#fff4dc" stroke-width="7" stroke-dasharray=".1 7.6" d="M176 158 C160 190 158 240 180 252 C202 246 214 200 206 158"/>
+<path fill="none" stroke="#f2607e" stroke-width="7" stroke-dasharray=".1 30.4" d="M176 158 C160 190 158 240 180 252 C202 246 214 200 206 158"/>
+<!-- necklaces -->
+
+<!-- far arm krishna -->
+<path fill="#3a66ab" d="M164 160 C146 168 128 176 114 172 C104 164 100 150 100 138 L111 134 C113 146 118 156 126 158 C138 158 150 152 162 148Z"/>
+<!-- krishna hair -->
+<path fill="#141a38" d="M182 82 C204 74 222 92 222 116 C222 138 230 146 226 162 C216 166 204 160 200 148 L190 128Z"/>
+<!-- face krishna -->
+<path fill="url(#kSkin)" d="M172 90 C164 98 163 106 162 112 C160 118 154 122 155 125 C156 128 160 127 160 129 C158 132 158 134 161 135 C159 138 161 140 163 141 C163 148 172 152 182 148 L200 146 C208 132 208 104 200 92Z"/>
+<path fill="#141a38" d="M196 92 C190 104 196 116 194 128 C204 138 212 126 212 108Z"/>
+<!-- eye -->
+<path fill="#fff" d="M165 112 C169 107 177 107 182 113 C176 116 169 116 165 112Z"/><circle cx="171.500" cy="111.800" r="2.700" fill="#141a38"/><path fill="none" stroke="#141a38" stroke-width="1.800" d="M164 112 C169 106 177 106 185 114 M165 103 C171 98 180 99 185 104"/>
+<path fill="none" stroke="#c4304a" stroke-width="2.200" d="M159.500 131 C163 130 166 131 168 133"/>
+<path fill="none" stroke="#ffe9a8" stroke-width="1.800" d="M168 92 C166 97 167 101 169 103"/>
+<circle cx="198" cy="136" r="4.500" fill="none" stroke="url(#au)" stroke-width="2.500"/><circle cx="198" cy="124" r="3" fill="url(#au)"/>
+<!-- crown -->
+<path fill="url(#au)" stroke="#a8641a" stroke-width="1" d="M165 94 C172 84 190 80 208 92 C212 80 206 70 204 62 C198 66 196 70 194 72 C194 62 188 52 182 46 C178 56 176 62 177 70 C172 68 168 66 163 66 C164 76 162 86 165 94Z"/>
+<circle cx="184" cy="76" r="4.500" fill="#d8344f"/><circle cx="171" cy="82" r="2.600" fill="#1c8f7a"/><circle cx="199" cy="80" r="2.600" fill="#1c8f7a"/>
+<!-- feather -->
+<g transform="translate(196 62) rotate(24)"><path fill="#1f8a6b" d="M0 6 C-16 -12 -16 -40 0 -54 C16 -40 16 -12 0 6Z"/><path fill="none" stroke="#a9d977" stroke-width="1" d="M0 6V-20M0 -2L-9 -12M0 -2L9 -12M0 -10L-11 -22M0 -10L11 -22"/><ellipse cy="-31" rx="9" ry="11.500" fill="#c98f2a"/><ellipse cy="-30" rx="6.600" ry="8.500" fill="#35c3c9"/><ellipse cy="-28.500" rx="4" ry="5.200" fill="#16246b"/></g>
+<!-- flute -->
+<path stroke="#f0c25a" stroke-width="6" d="M188 131 L62 143"/><path stroke="#8a4b14" stroke-width="1.400" d="M182 133.500 L64 145"/><g fill="#5e300c"><circle cx="122" cy="136.500" r="1.500"/><circle cx="112" cy="137.500" r="1.500"/><circle cx="102" cy="138.500" r="1.500"/><circle cx="92" cy="139.500" r="1.500"/></g>
+<path stroke="#d8344f" stroke-width="7" d="M70 142.300l4-.4"/><path fill="none" stroke="#d8344f" stroke-width="2" d="M72 145 C70 156 74 162 70 172"/><path fill="#ffd768" d="M66 170h8l2 14h-12Z"/>
+<!-- far hand fingers -->
+<path fill="#5a8ccf" d="M96 140 C94 132 98 128 104 128 C110 127 114 130 114 136 C112 142 100 145 96 140Z"/>
+<!-- near arm krishna -->
+<path fill="url(#kSkin)" d="M206 160 C214 172 212 190 200 200 C186 210 168 208 156 198 C144 186 138 166 134 148 L146 142 C150 158 158 172 168 178 C174 176 176 166 180 158 C188 150 200 150 206 160Z"/><path fill="none" stroke="url(#au)" stroke-width="4" d="M177 151 C184 161 194 161 201 150"/>
+<path fill="url(#kSkin)" d="M130 146 C127 138 130 131 137 130 C144 129 150 133 150 140 C149 148 135 153 130 146Z"/><path fill="none" stroke="#2f5a9e" stroke-width="1.200" d="M134 131 L135 139 M139 130 L140 138 M144 131 L145 138"/>
+<path fill="none" stroke="url(#au)" stroke-width="5" d="M134 156 L148 151"/><path fill="none" stroke="url(#au)" stroke-width="5" d="M186 176 C192 182 202 184 210 180"/>
+<!-- radha -->
+<path fill="url(#gha)" d="M228 262 C214 284 206 306 208 322 C206 356 212 388 206 410 C240 426 306 424 336 404 C326 370 340 340 330 312 C318 288 292 268 276 258Z"/>
+<path fill="none" stroke="#ffb3c4" stroke-opacity=".55" stroke-width="1.500" d="M236 268 C224 310 230 360 226 414 M246 266 C240 312 252 364 250 418 M256 264 C260 312 276 364 276 418 M266 264 C282 306 300 356 302 414 M272 264 C300 296 318 344 320 408"/>
+<path fill="none" stroke="url(#au)" stroke-width="7" d="M206 406 C240 422 306 420 335 400"/><g fill="#ffd98a" opacity=".85"><circle cx="232" cy="300" r="2"/><circle cx="262" cy="310" r="2"/><circle cx="292" cy="320" r="2"/><circle cx="238" cy="340" r="2"/><circle cx="268" cy="350" r="2"/><circle cx="304" cy="356" r="2"/><circle cx="222" cy="322" r="2"/><circle cx="318" cy="336" r="2"/></g><path fill="none" stroke="#1d7a6a" stroke-width="9" d="M207 398 C240 413 304 411 333 392"/><path fill="none" stroke="#fff0b8" stroke-width="2.500" stroke-dasharray=".1 7" d="M207 394 C240 409 304 407 332 388"/>
+<path fill="url(#rSkin)" d="M236 412 C232 420 222 422 216 428 C218 434 232 434 246 430 L254 416Z"/><path fill="none" stroke="url(#au)" stroke-width="3" d="M236 418 L252 422"/>
+<!-- radha torso -->
+<path fill="url(#rSkin)" d="M232 226 L272 226 C274 240 274 252 278 262 L228 264 C232 252 232 240 232 226Z"/>
+<path fill="#1d7a6a" d="M230 178 C224 190 224 206 228 230 C242 236 260 236 274 230 C280 208 280 192 274 178 C262 170 242 170 230 178Z"/>
+<path fill="none" stroke="url(#au)" stroke-width="3" d="M228 229 C242 235 260 235 274 229"/>
+<path fill="none" stroke="url(#au)" stroke-width="5" d="M228 262 C244 268 262 268 278 260"/>
+<path fill="url(#rSkin)" d="M238 158 L262 158 L266 178 C256 186 244 186 236 178Z"/>
+<!-- radha face, tilted onto his shoulder -->
+<g transform="rotate(-14 248 130)">
+<path fill="#1b1026" d="M232 100 C250 88 280 98 280 128 C280 148 272 160 262 164 L244 150Z"/>
+<path fill="url(#rSkin)" d="M232 103 C225 110 224 117 223.500 122 C222 127 216 131 215 134 C215 137 219 137.500 219.500 138.500 C217.500 140.500 218 142 220 142.800 C218.500 145 220 147 222 148 C221 154 226 160 234 159.500 C242 158 250 154 256 150 L262 166 L276 160 C274 142 270 116 258 104Z"/>
+<path fill="#1b1026" d="M232 104 C238 100 254 100 262 112 C264 126 260 138 262 150 C274 140 276 112 262 100 C252 92 238 94 232 104Z"/>
+<path fill="none" stroke="#1b1026" stroke-width="2" d="M225.500 124 C230 129 238 129.500 245 125 M229 127.500l-1.500 2.500M233 128.600l-.8 2.800M238 128.400l.4 2.800M225.500 113 C231 108 240 108.500 246 113"/>
+<path fill="none" stroke="#c4203f" stroke-width="2.600" d="M219 142.500 C223 144.500 228 143.500 231 139.500"/>
+<circle cx="230" cy="106" r="3" fill="#d8344f"/><path fill="none" stroke="url(#au)" stroke-width="2.500" d="M231 104 C240 97 252 98 260 104"/><circle cx="220" cy="137" r="2.400" fill="none" stroke="#ffd768" stroke-width="1.300"/>
+<circle cx="256" cy="134" r="3.500" fill="url(#au)"/><path fill="url(#au)" d="M250.500 146 C250.500 138 261.500 138 261.500 146Z"/><path stroke="#fff4dc" stroke-width="2.600" stroke-dasharray=".1 3.600" d="M251 149h11"/>
+</g>
+<path fill="none" stroke="url(#au)" stroke-width="3.500" d="M236 172 C244 186 258 186 267 173"/><path fill="none" stroke="#fff4dc" stroke-width="3" stroke-dasharray=".1 4.500" d="M234 176 C242 204 260 204 270 176"/>
+<!-- veil front over head -->
+<path fill="url(#veil)" d="M228 100 C232 78 262 68 286 84 C312 102 306 140 312 176 C318 210 326 236 322 262 C306 262 290 246 282 222 C276 196 280 164 272 138 C268 112 250 96 228 100Z"/>
+<path fill="none" stroke="#ffe3a0" stroke-width="3" d="M228 100 C250 96 268 112 272 138 C280 164 276 196 282 222 C290 246 306 262 322 262"/>
+<g fill="#ffe3a0"><circle cx="284" cy="112" r="2"/><circle cx="296" cy="136" r="2"/><circle cx="290" cy="162" r="2"/><circle cx="302" cy="184" r="2"/><circle cx="294" cy="208" r="2"/><circle cx="308" cy="232" r="2"/><circle cx="268" cy="92" r="2"/></g>
+<path fill="url(#veil)" d="M227 240 C246 246 264 226 278 196 C282 220 284 244 290 268 C268 274 242 274 227 266Z"/><path fill="none" stroke="#ffe3a0" stroke-width="2.500" d="M227 240 C246 246 264 226 276 200"/><path fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.400" d="M230 250 C250 254 268 238 280 214 M232 260 C254 262 272 250 283 232"/><path fill="none" stroke="url(#au)" stroke-width="5" d="M226 266 C244 274 270 274 290 266"/>
+<!-- radha arm onto his shoulder/arm -->
+<path fill="url(#rSkin)" d="M270 182 C280 196 276 214 262 220 C244 224 222 216 204 204 L210 192 C226 200 242 204 250 200 C252 194 252 188 254 182Z"/>
+<path fill="url(#rSkin)" d="M212 192 C204 186 194 188 190 194 C188 200 196 208 206 207Z"/>
+<path fill="#1d7a6a" d="M254 178 C264 174 274 180 277 192 C278 200 276 206 272 210 C264 206 256 204 250 200 C253 194 252 186 254 178Z"/><path stroke="url(#au)" stroke-width="2.500" fill="none" d="M250 200 C256 204 264 206 272 210"/>
+<path fill="none" stroke="#d8344f" stroke-width="3" d="M219 195 L213 208"/><path fill="none" stroke="url(#au)" stroke-width="3" d="M223 197 L217 210 M215 193 L209 206"/>
+</g></svg>

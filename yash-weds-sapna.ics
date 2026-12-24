@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Yash weds Sapna//EN
+BEGIN:VEVENT
+UID:day1@yash-weds-sapna
+DTSTAMP:20261224T000000Z
+DTSTART:20270209T023000Z
+DTEND:20270209T173000Z
+SUMMARY:Yash weds Sapna: Day 1
+DESCRIPTION:Welcome from 8 AM\, Ganesh Pujan 10:30 AM\, Haldi 3 PM\, Baherana Saheb 6:30 PM\, Engagement 8 PM
+LOCATION:The Gir State Resort\, Ankolvadi\, Talala\, Gir Somnath\, Gujarat 362140
+END:VEVENT
+BEGIN:VEVENT
+UID:day2@yash-weds-sapna
+DTSTAMP:20261224T000000Z
+DTSTART:20270210T033000Z
+DTEND:20270210T183000Z
+SUMMARY:Yash weds Sapna: Wedding day
+DESCRIPTION:Baraat 9:30 AM\, Wedding ceremony 11 AM\, Dinner 8 PM\, Bidaai 12 midnight
+LOCATION:The Gir State Resort\, Ankolvadi\, Talala\, Gir Somnath\, Gujarat 362140
+END:VEVENT
+END:VCALENDAR
