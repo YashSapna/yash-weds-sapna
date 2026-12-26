@@ -13,4 +13,4 @@ Plain HTML, CSS and JavaScript with no build step. Push to `main` and GitHub Pag
 After changing `app.js`, `style.css` or a picture, raise the `?v=` number in `index.html` and `app.js` so phones fetch the new file.
 
 ## Sources
-Opening (bansuri and feather) and swing (Radha Krishna) pictures were supplied by the family. Peacock, diyas, mandala, sky and Holi colours were made for this invitation. Lotus photograph by Hong Zhang (CC0). Moon surface from NASA imagery. Bansuri played by Prithoo (Wikimedia Commons, public domain), with strings and bells from the Versilian Community Sample Library (CC0).
+The bansuri and feather, and the Radha Krishna figures, come from pictures supplied by the family. The sky, river, tree, peacock, flowers, diyas, mandala and Holi colours were made for this invitation. Lotus photograph by Hong Zhang (CC0). Moon surface from NASA imagery. Fonts: Gilda Display, Pinyon Script, Amita (SIL Open Font License). Bansuri played by Prithoo (Wikimedia Commons, public domain), with strings and bells from the Versilian Community Sample Library (CC0).
