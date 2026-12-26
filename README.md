@@ -10,10 +10,9 @@ Live site (once GitHub Pages is on): https://yashsapna.github.io/yash-weds-sapna
 
 | File | Source and licence |
 | --- | --- |
-| `art/hero.webp`, `art/standing.webp` | Chromolithographs, Wellcome Collection V0045056 and V0045034, Public Domain Mark |
-| `art/lotus*.webp`, `art/petal.webp`, `art/pond.webp` | "Lotus flower (978659)" by Hong Zhang, CC0 |
-| `art/peacock.webp` | "Peacock Plumage" by Dean Nahum, CC0 |
+| `art/couple.webp` | Radha Krishna artwork repainted for this site over a public domain chromolithograph (Wellcome Collection V0045056) |
+| `art/tree`, `seat`, `rope`, `sky`, `moon`, `feather`, `body`, `m1` to `m6` and the ceremony objects | Made for this site |
+| `art/lotus-bloom.webp`, `art/petal.webp`, `art/pond.webp` | "Lotus flower (978659)" by Hong Zhang, CC0 |
 | `art/feathers.webp`, `art/feather-tall.webp`, `icon.png` | "Peacock (11)" by Bernard Spragg, CC0 |
 | `art/diya.webp` | "Diya, an oil lamp" by siddarth varanasi, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cut out and edited |
-| Other objects in `art/` | 3D renders made for this site |
-| `bansuri.mp3` | Arranged for this site from bansuri recordings by sankalp on Freesound (179693 to 179696), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), edited; strings and bells from the Versilian Community Sample Library, CC0 |
+| `bansuri.mp3` | Bansuri performance by Prithoo ("Sample2.ogg", Wikimedia Commons, public domain), cleaned, pitched lower and accompanied with strings and bells from the Versilian Community Sample Library, CC0 |
