@@ -1,19 +1,16 @@
 # Yash weds Sapna
 
-Wedding invitation website, 9 and 10 February 2027, The Gir State Resort, Ankolvadi, Gir Somnath, Gujarat.
+Wedding invitation, 9 and 10 February 2027, The Gir State Resort, Gir Somnath.
+Live at https://yashsapna.github.io/yash-weds-sapna/
 
-Live site: https://yashsapna.github.io/yash-weds-sapna/
+Plain HTML, CSS and JavaScript with no build step. Push to `main` and GitHub Pages updates in about a minute.
 
-`index.html` holds the names, families and venue. The two-day programme is in `app.js` (search for `const EV = [`). Colours and type are in `style.css`.
+- `index.html`: all names, parents, the Holi story text, venue and links
+- `app.js`: the programme is the `EV` list; the story timing is `B` inside `story`
+- `style.css`: type, colours and layout
+- `art/`, `fonts/`, `bansuri.mp3`, `yash-weds-sapna.ics`
+
+After changing `app.js`, `style.css` or a picture, raise the `?v=` number in `index.html` and `app.js` so phones fetch the new file.
 
 ## Sources
-
-| File | Source and licence |
-| --- | --- |
-| `art/couple.webp`, `art/handk.webp`, `art/handr.webp` | Made for this site. Figures and hands posed from [MakeHuman](https://github.com/makehumancommunity/makehuman) base meshes (CC0); faces, clothing, henna, jewellery and painted finish made for this site |
-| `art/moon.webp` | Made for this site from NASA lunar surface imagery (public domain) |
-| `art/tree`, `leaves`, `rope`, `sky`, `clouds`, `peacock`, `mor`, `flute`, `puff`, `m1` to `m6` and the ceremony objects | Made for this site |
-| `art/lotus-bloom.webp`, `art/petal.webp`, `art/pond.webp` | "Lotus flower (978659)" by Hong Zhang, CC0 |
-| `icon.png` | "Peacock (11)" by Bernard Spragg, CC0 |
-| `art/diya.webp` | "Diya, an oil lamp" by siddarth varanasi, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cut out and edited |
-| `bansuri.mp3` | Bansuri performance by Prithoo ("Sample2.ogg", Wikimedia Commons, public domain), cleaned, pitched lower and accompanied with strings and bells from the Versilian Community Sample Library, CC0 |
+Opening (bansuri and feather) and swing (Radha Krishna) pictures were supplied by the family. Peacock, diyas, mandala, sky and Holi colours were made for this invitation. Lotus photograph by Hong Zhang (CC0). Moon surface from NASA imagery. Bansuri played by Prithoo (Wikimedia Commons, public domain), with strings and bells from the Versilian Community Sample Library (CC0).
