@@ -10,10 +10,10 @@ Live site: https://yashsapna.github.io/yash-weds-sapna/
 
 | File | Source and licence |
 | --- | --- |
-| `art/couple.webp` | Made for this site. Figures posed from [MakeHuman](https://github.com/makehumancommunity/makehuman) base meshes (CC0); clothing, hair, jewellery and lighting made for this site |
+| `art/couple.webp`, `art/handk.webp`, `art/handr.webp` | Made for this site. Figures and hands posed from [MakeHuman](https://github.com/makehumancommunity/makehuman) base meshes (CC0); faces, clothing, henna, jewellery and painted finish made for this site |
 | `art/moon.webp` | Made for this site from NASA lunar surface imagery (public domain) |
-| `art/tree`, `leaves`, `grass`, `rope`, `sky`, `peacock`, `flute`, `puff`, `feather`, `m1` to `m6` and the ceremony objects | Made for this site |
+| `art/tree`, `leaves`, `rope`, `sky`, `clouds`, `peacock`, `mor`, `flute`, `puff`, `m1` to `m6` and the ceremony objects | Made for this site |
 | `art/lotus-bloom.webp`, `art/petal.webp`, `art/pond.webp` | "Lotus flower (978659)" by Hong Zhang, CC0 |
-| `art/feathers.webp`, `art/feather-tall.webp`, `icon.png` | "Peacock (11)" by Bernard Spragg, CC0 |
+| `icon.png` | "Peacock (11)" by Bernard Spragg, CC0 |
 | `art/diya.webp` | "Diya, an oil lamp" by siddarth varanasi, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cut out and edited |
 | `bansuri.mp3` | Bansuri performance by Prithoo ("Sample2.ogg", Wikimedia Commons, public domain), cleaned, pitched lower and accompanied with strings and bells from the Versilian Community Sample Library, CC0 |
