@@ -4,7 +4,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const TAU = Math.PI * 2, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
 const ss = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const pics = {}, pic = n => pics[n] ||= Object.assign(new Image(), { src: 'art/' + n + '?v=7' });
+const pics = {}, pic = n => pics[n] ||= (i => { i.decode && i.decode().catch(() => {}); return i; })(Object.assign(new Image(), { decoding: 'async', src: 'art/' + n + '?v=8' }));
 ['basuri.webp', 'puff.webp', 'eve.webp', 'pair.webp', innerWidth / innerHeight > .5 ? 'grove.webp' : 'bough.webp', 'petal.webp'].forEach(pic);
 const ok = i => i.complete && i.naturalWidth, layer = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.max(1, w | 0), height: Math.max(1, h | 0) });
 let slow = false, avg = .016, goAt = 0, opened = false;
@@ -49,7 +49,7 @@ const put = (g, k, x, y, W, H, cap, un, A, B) => { const f = FINE[k] ? Math.min(
 /* ---------- one loop, scenes only draw while on screen ---------- */
 const scenes = [];
 function scene(el, cv, draw, size, dprMax = 1.6) {
-  const s = { el, cv, g: cv.getContext('2d'), draw, vis: false, W: 0, H: 0 };
+  const s = { el, cv, off: 0, g: cv.getContext('2d'), draw, vis: false, W: 0, H: 0 };
   s.fit = () => { const W = cv.clientWidth, H = cv.clientHeight; if (!W || (s.W === W && Math.abs(s.H - H) < 90 && s.H)) return; s.d = Math.min(devicePixelRatio || 1, slow ? 1 : dprMax); s.W = W; s.H = H; cv.width = W * s.d; cv.height = H * s.d; size && size(s); s.drawn = 0; };
   new IntersectionObserver(e => { s.vis = e[e.length - 1].isIntersecting; if (s.vis) s.fit(); }, { rootMargin: '10%' }).observe(el); scenes.push(s); s.fit(); return s;
 }
@@ -60,9 +60,11 @@ function loop(ms) {
   requestAnimationFrame(loop); const t = ms / 1000, dt = Math.min(.05, t - last); last = t; px += (tx - px) * .05; py += (ty - py) * .05;
   if (opened && !document.hidden) { avg = avg * .97 + dt * .03; if (!slow && avg > .031) { slow = true; scenes.forEach(s => { s.H = 0; s.fit(); }); } }
   if (scrolled) { scrolled = false; onScroll(); }
-  for (const s of scenes) if (s.vis && s.W && (goAt || s.el.id === 'hero')) { s.g.setTransform(s.d, 0, 0, s.d, 0, 0); s.draw(s, calm ? 2 : t, calm ? 0 : dt); }
+  for (const s of scenes) if (s.vis && !s.off && s.W && (goAt || s.el.id === 'hero')) { s.g.setTransform(s.d, 0, 0, s.d, 0, 0); s.draw(s, calm ? 2 : t, calm ? 0 : dt); }
 }
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { scenes.forEach(s => s.fit()); layoutThread(); scrolled = true; }, 200); });
+let rz, rw = innerWidth, rh = innerHeight; addEventListener('resize', () => { scrolled = true; clearTimeout(rz); rz = setTimeout(() => { if (rw === innerWidth && Math.abs(rh - innerHeight) < 140) return; rw = innerWidth; rh = innerHeight; scenes.forEach(s => s.fit()); layoutThread(); scrolled = true; }, 200); });
+// every scene is drawn once, unseen, while the guest looks at the first one, so nothing has to load in the middle of a swipe
+const warm = () => { const q = scenes.filter(s => !s.vis); (function next() { const s = q.shift(); if (!s) return; if (!s.vis) { s.fit(); if (s.W) { s.g.setTransform(s.d, 0, 0, s.d, 0, 0); try { s.draw(s, last, 0); } catch (e) {} } } setTimeout(() => (window.requestIdleCallback || requestAnimationFrame)(next, { timeout: 400 }), 90); })(); };
 const pass = el => { const r = el.getBoundingClientRect(); return clamp((innerHeight - r.top) / (innerHeight + r.height)); };
 
 /* ---------- gate: the bansuri and mor pankh on paper; the flute opens the eye of the feather ---------- */
@@ -74,7 +76,7 @@ const tint = {}, puff = c => { if (tint[c]) return tint[c]; const I = pic('puff.
   const fit = () => { W = innerWidth; H = innerHeight; d = Math.min(devicePixelRatio || 1, 2); cv.width = W * d; cv.height = H * d; };
   fit(); const onrs = () => opened || fit(); addEventListener('resize', onrs);
   (function draw(ms) {
-    if (opened) return; const t = calm ? 2 : ms / 1000, e = goAt ? (ms - goAt) / 1000 : 0; if (goAt && e > (calm ? .6 : 4.3)) { opened = true; gate.remove(); removeEventListener('resize', onrs); return; }
+    if (opened) return; const t = calm ? 2 : ms / 1000, e = goAt ? (ms - goAt) / 1000 : 0; if (goAt && e > (calm ? .6 : 4.3)) { opened = true; setTimeout(warm, 900); gate.remove(); removeEventListener('resize', onrs); return; }
     const z = calm ? 0 : Math.pow(clamp((e - 1.8) / 2.5), 2.1), I = pic('basuri.webp'); g.setTransform(d, 0, 0, d, 0, 0); if (calm) g.clearRect(0, 0, W, H); g.globalAlpha = calm && goAt ? clamp(1 - e / .6) : 1; g.imageSmoothingQuality = 'high';
     let v = g.createRadialGradient(W / 2, H * .42, 0, W / 2, H * .42, Math.hypot(W, H) * .62); PAPER.forEach((c, i) => v.addColorStop(i / 2, c)); g.fillStyle = v; g.fillRect(0, 0, W, H);
     const h0 = Math.min(H * .76, W * 1.66), w0 = h0 * AR, X = W / 2 - w0 * .485, Y = H * .455 - h0 / 2 + Math.sin(t * .7) * 3;
@@ -134,17 +136,18 @@ scene($('#hero'), $('#hero canvas'), (s, t, dt) => {
 /* ---------- the turning mandala ---------- */
 const RINGS = [1, 2, 3, 4, 5, 6].map(i => `m${i}.webp`), SPIN = [.035, -.05, .07, -.06, .085, -.11];
 function mandala(s, t, D, from, to, open, turn) { // rings drawn on their own layer so light can sweep across the gold
-  const px = Math.min(1500, D * s.d) | 0; if (!s.ml || Math.abs(s.ml.width - px) > 40) s.ml = layer(px, px); const c = s.ml, g = c.getContext('2d'), n = c.width; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, n, n);
+  const key = s.W + 'x' + s.d; if (!s.ml || s.mk !== key) { s.mk = key; const px = Math.min(slow ? 760 : 1200, Math.max(s.W, s.H * .8) * s.d) | 0; s.ml = layer(px, px); } const c = s.ml, g = c.getContext('2d'), n = c.width; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, n, n);
   for (let i = to; i >= from; i--) { const I = pic(RINGS[i]), e = ss((5 - i) * .11, (5 - i) * .11 + .42, open); if (!ok(I) || !e) continue; const z = n * lerp(.55, 1, e) * (1 + .006 * Math.sin(t * .9 + i)); g.save(); g.globalAlpha = e; g.translate(n / 2, n / 2); g.rotate(t * SPIN[i] + (1 - e) * (i % 2 ? 2.2 : -2.2) + turn * (i % 2 ? -1 : 1) * (.5 + i * .12)); g.drawImage(I, -z / 2, -z / 2, z, z); g.restore(); }
   if (g.createConicGradient) { g.globalCompositeOperation = 'source-atop'; const q = g.createConicGradient(t * .55, n / 2, n / 2); for (const o of [0, .5]) { q.addColorStop(o, 'rgba(255,246,214,0)'); q.addColorStop(o + .07, 'rgba(255,246,214,.55)'); q.addColorStop(o + .15, 'rgba(255,246,214,0)'); } q.addColorStop(1, 'rgba(255,246,214,0)'); g.fillStyle = q; g.fillRect(0, 0, n, n); } return c;
 }
 /* the shloka is written line by line, then rises to make room for the welcome; it keeps its own time */
 const inv = $('#invoke'), iText = $('.i-text'); let ip = 0, ie = 0, iAt = 0;
-function invokePlay() { if (iAt) return; iAt = 1; const a = $('.shloka'), r = a.getBoundingClientRect(), o = iText.getBoundingClientRect(); a.style.setProperty('--y', (o.top + o.height / 2 - r.top - r.height / 2) + 'px'); iText.classList.add('s1'); setTimeout(() => iText.classList.add('s3'), calm ? 0 : 7200); }
+function invokePlay() { if (iAt) return; iAt = 1; const a = $('.shloka'), r = a.getBoundingClientRect(), o = iText.getBoundingClientRect(); a.style.setProperty('--y', (o.top + o.height / 2 - r.top - r.height / 2) + 'px'); iText.classList.add('s1'); setTimeout(invokeRest, calm ? 0 : 3700); }
+function invokeRest() { iText.classList.add('s3'); }
 scene(inv, $('#invoke canvas'), (s, t, dt) => {
   const { g, W, H } = s; let q = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.hypot(W, H) * .6); q.addColorStop(0, '#0f4a5c'); q.addColorStop(.5, '#0a2950'); q.addColorStop(1, '#071634'); g.fillStyle = q; g.fillRect(0, 0, W, H);
   s.st ||= Array.from({ length: 90 }, () => [Math.random(), Math.random(), Math.random() * 1.3 + .3, Math.random() * 6]); g.fillStyle = '#ffeec2'; for (const [x, y, r, p] of s.st) { g.globalAlpha = .15 + .5 * Math.sin(t * .9 + p) ** 2; g.beginPath(); g.arc(x * W, y * H, r, 0, TAU); g.fill(); } g.globalAlpha = 1;
-  s.o = clamp((s.o || 0) + (ie > .25 ? dt / 3.2 : 0)); s.k = clamp((s.k || 0) + (iAt ? dt / 5 : 0)); const zm = calm ? 1 : ss(0, 1, s.k), open = calm ? 1 : Math.max(ss(0, 1, s.o), ss(.3, 1.1, ie)), D = Math.min(W * 1.02, H * .90) * lerp(1, W > H ? 1.9 : 2.1, zm), R = D * .5;
+  s.o = clamp((s.o || 0) + (ie > .05 ? dt / 2.2 : 0)); s.k = clamp((s.k || 0) + (iAt ? dt / 3.4 : 0)); const zm = calm ? 1 : ss(0, 1, s.k), open = calm ? 1 : ss(0, 1, s.o), D = Math.min(W * 1.02, H * .90) * lerp(1, W > H ? 1.9 : 2.1, zm), R = D * .5;
   q = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, R); q.addColorStop(0, `rgba(255,206,130,${.34 * open * (1 - .6 * zm)})`); q.addColorStop(1, 'rgba(255,190,110,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H);
   const c = mandala(s, t * 1.25, D, 0, 5, open * 1.05, zm * 1.6 + ip * 1.2); g.globalAlpha = lerp(1, .66, zm); g.drawImage(c, W / 2 - R, H / 2 - R, D, D); g.globalAlpha = 1;
   if (zm) { q = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W * .62, H * .52)); q.addColorStop(0, `rgba(7,24,56,${.72 * zm})`); q.addColorStop(.6, `rgba(7,24,56,${.52 * zm})`); q.addColorStop(1, 'rgba(7,24,56,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H); }
@@ -223,7 +226,7 @@ const story = (() => {
   const start = at => { T = at; li = 0; list = cues(); if (at) while (li < list.length && list[li].at < at - .4) li++; };
   btn.addEventListener('click', e => { e.stopPropagation(); if (beat === 4) { pinned = true; stick.dataset.b = beat = -1; start(0); } else start(END - .35); });
   stick.addEventListener('click', e => { if (calm) return; const r = stick.getBoundingClientRect(), k = Object.keys(RGB), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, j = { x0: x, y0: y + .08, x1: x, y1: y, c: k[n++ % k.length], amt: 1.2, r: .12, b: performance.now() }; jets.push(j); spawn(j, 1.4); });
-  return { beat: () => beat, see(on, p) { if (on && T < 0) start(0); if (p > .6 && T >= 0 && T < END - .4 && !pinned) start(END - .35); } };
+  return { beat: () => beat, see(on, p) { if (on && T < 0) start(0); if (p > .36 && T >= 0 && T < END - .4 && !pinned) start(END - .35); } };
 })();
 const cEl = Object.fromEntries($$('[data-c]').map(e => [e.dataset.c, e])), DAY = Date.parse('2027-02-10T11:00:00+05:30');
 const beatNow = () => story.beat(), tick = () => { let s = Math.max(0, (DAY - Date.now()) / 1000 | 0); if (!s) { $('.save').textContent = Date.now() - DAY < 5e7 ? 'The wedding is today' : 'Yash and Sapna were married on'; $('.count').style.display = 'none'; return; } const fr = { d: Math.min(1, s / 864e4), h: s / 3600 % 24 / 24, m: s / 60 % 60 / 60, s: s % 60 / 60 }; for (const [k, v] of [['d', s / 86400 | 0], ['h', (s / 3600 | 0) % 24], ['m', (s / 60 | 0) % 60], ['s', s % 60]]) { const x = k === 'd' ? v : String(v).padStart(2, '0'); const e = cEl[k]; e.parentNode.style.setProperty('--p', (fr[k] * 100).toFixed(1) + '%'); if (e.textContent != x) { e.textContent = x; if (!calm && e.animate && beatNow() === 4) e.animate([{ opacity: 0, transform: 'translateY(-.45em)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }); } } }; tick(); setInterval(tick, 1000);
@@ -258,7 +261,7 @@ scene(bigEl, $('.big canvas'), (s, t) => {
 const flow = $('.flow'), days = $('#days'), orb = $('.orb'), tp = $$('.thread path'), boat = $('.boat'), stops = $$('[data-sky]'); let tab = [], len = 0, curSky = '';
 function layoutThread() {
   const o = flow.getBoundingClientRect(), wide = innerWidth >= 860, A = wide ? 40 : 4, P = []; $$('.ev').forEach(e => e.style.setProperty('--dx', (parseFloat(e.style.getPropertyValue('--dx')) > 0 ? A : -A) + 'px'));
-  $$('.node,.big', list).forEach(n => { const r = n.getBoundingClientRect(); if (n.matches('.big')) P.push([o.width / 2, r.top - o.top], [o.width / 2, r.bottom - o.top]); else P.push([r.left - o.left + r.width / 2, r.top - o.top + r.height * .8]); }); P.unshift([P[0][0], -60]); P.push([P[P.length - 1][0], o.height - innerHeight * .16]);
+  $$('.node,.big', list).forEach(n => { const r = n.getBoundingClientRect(); if (n.matches('.big')) P.push([o.width / 2, r.top - o.top], [o.width / 2, r.bottom - o.top]); else P.push([r.left - o.left + r.width / 2, r.top - o.top + r.height * .8]); }); P.unshift([P[0][0], Math.max(-60, parseFloat(getComputedStyle(flow).paddingTop) - innerHeight * .12)]); P.push([P[P.length - 1][0], o.height - innerHeight * .16]);
   let d = `M${P[0]}`; for (let i = 1; i < P.length; i++) { const [a, b] = P[i - 1], [x, y] = P[i], m = (b + y) / 2, w = (i % 2 ? 1 : -1) * Math.min(26, (y - b) * .14); d += `C${a + w} ${m} ${x + w} ${m} ${x} ${y}`; } tp.forEach(p => p.setAttribute('d', d)); len = tp[1].getTotalLength(); tp[1].style.strokeDasharray = `${len} ${len}`; tab = []; for (let i = 0; i <= 260; i++) { const p = tp[1].getPointAtLength(len * i / 260); tab.push([p.y, p.x, len * i / 260]); }
 }
 scene(days, $('.sky canvas'), (s, t, dt) => {
@@ -274,7 +277,7 @@ scene($('#venue canvas'), $('#venue canvas'), (s, t, dt) => {
   s.st ||= Array.from({ length: 70 }, () => [Math.random(), Math.random() * .5 + .03, Math.random() * 1.2 + .3, Math.random() * 6]); g.fillStyle = '#ffeec2'; for (const [a, b, r, p] of s.st) { g.globalAlpha = .12 + .6 * Math.sin(t * .9 + p) ** 2; g.beginPath(); g.arc(a * W, b * H, r, 0, TAU); g.fill(); } g.globalAlpha = 1;
   g.globalCompositeOperation = 'screen'; let q = g.createRadialGradient(W / 2, my, mr * .85, W / 2, my, mr * 1.8), b = .85 + .15 * Math.sin(t * .6); q.addColorStop(0, `rgba(255,226,186,${.60 * b})`); q.addColorStop(.3, `rgba(240,160,190,${.24 * b})`); q.addColorStop(1, 'rgba(120,110,210,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; if (ok(M)) g.drawImage(M, W / 2 - mr, my - mr, mr * 2, mr * 2);
   s.cl ||= [[.10, .30, 1.0], [.86, .22, 1.15], [.52, .47, 1.3]]; for (const [a, y, z] of s.cl) { const w = Math.min(W, 900) * .62 * z, cx = a * W + Math.sin(t * .05 + a * 9) * 26, cy = Y + y * 1000 * k; g.save(); g.translate(cx, cy); g.scale(1, .085); q = g.createRadialGradient(0, 0, 0, 0, 0, w * .5); q.addColorStop(0, 'rgba(236,196,220,.50)'); q.addColorStop(.6, 'rgba(206,160,206,.24)'); q.addColorStop(1, 'rgba(190,150,210,0)'); g.fillStyle = q; g.fillRect(-w / 2, -w / 2, w, w); g.restore(); }
-  g.save(); g.translate(W / 2, Y + 1190 * k); g.scale(1, .34); q = g.createRadialGradient(0, 0, 0, 0, 0, 760 * k); q.addColorStop(0, '#0c1a30'); q.addColorStop(.72, '#0c1a30'); q.addColorStop(1, 'rgba(12,26,48,0)'); g.fillStyle = q; g.fillRect(-800 * k, -800 * k, 1600 * k, 1600 * k); g.restore();
+  g.save(); g.globalAlpha = o; g.translate(W / 2, Y + 1190 * k); g.scale(1, .34); q = g.createRadialGradient(0, 0, 0, 0, 0, 760 * k); q.addColorStop(0, '#0c1a30'); q.addColorStop(.72, '#0c1a30'); q.addColorStop(1, 'rgba(12,26,48,0)'); g.fillStyle = q; g.fillRect(-800 * k, -800 * k, 1600 * k, 1600 * k); g.restore();
   if (ok(F) && ok(P)) { if (!put(g, 'fan', X, Y, 2000 * k, 1420 * k, 1600, { t, o, am: calm ? 0 : 1 }, F)) g.drawImage(F, X, Y, 2000 * k, 1420 * k); g.save(); g.translate(X + 1000 * k, Y + 1258 * k); g.rotate(calm ? 0 : Math.sin(t * .7) * .014); g.scale(1, 1 + (calm ? 0 : .006 * Math.sin(t * 1.4))); g.drawImage(small(P, 247 * k * s.d), -139 * k, -820 * k, 247 * k, 820 * k); g.restore(); }
   if (ok(B)) { const w = Math.max(W * 1.08, 3500 * k), h = w * 560 / 2200, y = Y + 1215 * k - h * .44; if (!put(g, 'tree', W / 2 - w / 2 + px * -10, y, w, h, 1500, { t }, B)) g.drawImage(B, W / 2 - w / 2, y, w, h); q = g.createLinearGradient(0, y + h * .45, 0, y + h * .96); q.addColorStop(0, 'rgba(4,17,15,0)'); q.addColorStop(1, '#04110f'); g.fillStyle = q; g.fillRect(0, y + h * .45, W, H); }
   s.fl ||= Array.from({ length: 26 }, () => [Math.random(), .45 + Math.random() * .45, Math.random() * 9, .3 + Math.random() * .5]); g.globalCompositeOperation = 'lighter'; for (const [a, b, p, v] of s.fl) { const x = a * W + Math.sin(t * v + p) * 30, y = b * H + Math.cos(t * v * .8 + p) * 18; g.globalAlpha = Math.max(0, Math.sin(t * v * 2.4 + p)); q = g.createRadialGradient(x, y, 0, x, y, 9); q.addColorStop(0, '#fffbd6'); q.addColorStop(.22, 'rgba(255,226,130,.6)'); q.addColorStop(1, 'rgba(255,200,80,0)'); g.fillStyle = q; g.fillRect(x - 9, y - 9, 18, 18); } g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
@@ -300,12 +303,17 @@ scene($('#venue canvas'), $('#venue canvas'), (s, t, dt) => {
 
 /* ---------- scroll ---------- */
 const cpl = $('#couple'), vcv = $('#venue canvas');
-const stages = [[$('#invoke .pin'), inv], [stick, cpl], [$('.sky'), $('#days')], [$('#close'), $('#close')]].map(([el, sec]) => ({ el, sec, m: -1 }));
+// each scene is already still behind the one before it and simply fades in: no sliding edges, no repainting
+const FADE = .45, stages = [[$('#hero .pin'), $('#invoke .pin'), inv], [$('#invoke .pin'), stick, cpl], [stick, $('.sky'), $('#days')]].map(([under, el, sec]) => ({ under, el, sec, a: 0, m: -1 })), veil = $('.veil');
+const cover = (pin, on) => { pin.style.visibility = on ? 'hidden' : ''; for (const s of scenes) if (pin.contains(s.cv)) s.off = on; };
 function onScroll() {
-  const vh = innerHeight; for (const s of stages) { const m = clamp(s.sec.getBoundingClientRect().top / (vh * .62)), v = Math.round(m * 200) / 200; if (v !== s.m) { s.m = v; const k = v ? `linear-gradient(180deg,rgba(0,0,0,0) ${(v * 4).toFixed(1)}%,rgba(0,0,0,.5) ${(v * 30).toFixed(1)}%,#000 ${(v * 62).toFixed(1)}%)` : 'none'; s.el.style.webkitMaskImage = s.el.style.maskImage = k; } }
-  const run = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - 2 * vh)); };
-  ip = run(inv); ie = clamp(1 - inv.getBoundingClientRect().top / vh); if (goAt && ie > .86) invokePlay();
-  cp = run(cpl); if (goAt) story.see(stick.getBoundingClientRect().top < vh * .30, cp);
+  const vh = innerHeight, L = stick.clientHeight, tops = stages.map(s => s.sec.getBoundingClientRect());
+  stages.forEach((s, i) => { s.a = clamp(-tops[i].top / (L * FADE)); const v = Math.round(ss(0, 1, s.a) * 250) / 250; if (v !== s.m) { s.m = v; s.el.style.opacity = v; } });
+  stages.forEach((s, i) => { const hid = !s.m && tops[i].top < L * 1.2, next = stages[i + 1], gone = s.m === 1; if (s.gone !== gone) { s.gone = gone; if (i === 0) cover(s.under, gone); } const h2 = hid || !!(next && next.m === 1); if (s.h !== h2) { s.h = h2; cover(s.el, h2); } });
+  const run = i => clamp((-tops[i].top - L * FADE) / Math.max(1, tops[i].height - L * (1 + 2 * FADE)));
+  ip = run(0); ie = stages[0].a; if (goAt && ie > .35) invokePlay(); if (iAt && ip > .75) invokeRest();
+  cp = run(1); if (goAt) story.see(stages[1].a > .35, cp);
+  const cr = $('#close').getBoundingClientRect(); veil.style.opacity = ss(0, .42, cr.top / vh).toFixed(3);
   const fr = flow.getBoundingClientRect(); if (fr.top < vh && fr.bottom > 0 && tab.length) {
     const yy = vh * .56 - fr.top; let i = 1; while (i < tab.length - 1 && tab[i][0] < yy) i++; const [A, B] = [tab[i - 1], tab[i]], u = clamp((yy - A[0]) / ((B[0] - A[0]) || 1)); tp[1].style.strokeDashoffset = len - lerp(A[2], B[2], u); boat.style.transform = `translate(${lerp(A[1], B[1], u)}px,${lerp(A[0], B[0], u)}px) rotate(${clamp((B[1] - A[1]) * .5, -9, 9)}deg)`;
     { const a = bigEl.getBoundingClientRect(); boat.style.opacity = vh * .56 > a.top && vh * .56 < a.bottom ? 0 : 1; } let cur = stops[0]; for (const e of stops) if (e.getBoundingClientRect().top < vh * .5) cur = e; const sk = cur.dataset.sky, h = +cur.dataset.h; if (sk !== curSky) { curSky = sk; days.style.setProperty('--s1', SKY[sk][0]); days.style.setProperty('--s2', SKY[sk][1]); } const nt = h >= 18.5, f = nt ? (h - 17.5) / 7 : (h - 6.5) / 11.5; orb.classList.toggle('moon', nt); orb.style.left = 8 + 84 * f + '%'; orb.style.top = 40 - 28 * Math.sin(f * Math.PI) + '%';
